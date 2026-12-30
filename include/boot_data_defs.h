@@ -46,6 +46,7 @@ typedef enum : uint8_t {
 // Section flags
 typedef enum : uint8_t {
     SECTION_FLAGS_METADATA = 0x01,
+    SECTION_FLAGS_OPTIONAL = 0x02,
 } section_flags_t;
 
 // Section reference
