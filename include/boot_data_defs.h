@@ -36,16 +36,16 @@ typedef struct {
 
 // Section types
 typedef enum : uint8_t {
-    section_type_bootloader = 0x01,
-    section_type_bootloader_data = 0x02,
-    section_type_application = 0x03,
-    section_type_plugin_module = 0x04,
-    section_type_eeprom = 0x05,
+    SECTION_TYPE_BOOTLOADER = 0x01,
+    SECTION_TYPE_BOOTLOADER_DATA = 0x02,
+    SECTION_TYPE_APPLICATION = 0x03,
+    SECTION_TYPE_PLUGIN_MODULE = 0x04,
+    SECTION_TYPE_EEPROM = 0x05,
 } section_type_t;
 
 // Section flags
 typedef enum : uint8_t {
-    section_flags_metadata = 0x01,
+    SECTION_FLAGS_METADATA = 0x01,
 } section_flags_t;
 
 // Section reference
