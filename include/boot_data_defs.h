@@ -34,14 +34,39 @@ typedef struct {
     int16_t        vcom_step_mv;
 } display_config_t;
 
+// Section types
+typedef enum : uint8_t {
+    section_type_bootloader = 0x01,
+    section_type_bootloader_data = 0x02,
+    section_type_application = 0x03,
+    section_type_plugin_module = 0x04,
+    section_type_eeprom = 0x05,
+} section_type_t;
+
+// Section flags
+typedef enum : uint8_t {
+    section_flags_metadata = 0x01,
+} section_flags_t;
+
+// Section reference
+typedef struct {
+    uint32_t        base_addr;
+    uint32_t        size;
+    section_type_t  type;
+    section_flags_t flags;
+} section_ref_t;
+
+_Static_assert(sizeof(section_ref_t) == 10, "section_ref_t size mismatch");
+
 // Boot data
 typedef struct {
-    char             bootloader_version[12]; // Null-terminated
-    display_config_t display_config;
-    boot_logo_t      boot_logo;
-    barcode_t        app_update_url;
+    const section_ref_t* sections;
+    uint32_t             section_count;
+    display_config_t     display_config;
+    boot_logo_t          boot_logo;
+    barcode_t            app_update_url;
 } boot_data_t;
 
-_Static_assert(sizeof(boot_data_t) == 64, "boot_data_t size mismatch");
+_Static_assert(sizeof(boot_data_t) == 60, "boot_data_t size mismatch");
 
-#define G_BOOT_DATA ((const volatile boot_data_t*)(FLASH_BASE + BOOTLOADER_SIZE - BOOTLOADER_DATA_SIZE))
+#define G_BOOT_DATA ((const volatile boot_data_t*)(FLASH_BASE + BOOTLOADER_SIZE))
