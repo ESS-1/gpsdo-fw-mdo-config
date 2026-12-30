@@ -35,7 +35,7 @@ typedef struct {
 } display_config_t;
 
 // Section types
-typedef enum : uint8_t {
+typedef enum : uint16_t {
     SECTION_TYPE_BOOTLOADER = 0x01,
     SECTION_TYPE_BOOTLOADER_DATA = 0x02,
     SECTION_TYPE_APPLICATION = 0x03,
@@ -44,7 +44,7 @@ typedef enum : uint8_t {
 } section_type_t;
 
 // Section flags
-typedef enum : uint8_t {
+typedef enum : uint16_t {
     SECTION_FLAGS_METADATA = 0x01,
     SECTION_FLAGS_OPTIONAL = 0x02,
 } section_flags_t;
@@ -57,7 +57,7 @@ typedef struct {
     section_flags_t flags;
 } section_ref_t;
 
-_Static_assert(sizeof(section_ref_t) == 10, "section_ref_t size mismatch");
+_Static_assert(sizeof(section_ref_t) == 12, "section_ref_t size mismatch");
 
 // Boot data
 typedef struct {
