@@ -196,11 +196,12 @@ def main():
     crc_val = stm32_crc32(payload)
     crc_bytes = struct.pack('<I', crc_val)
 
-    with open(args.bin_path, 'r+b') as f:
-        f.seek(crc_off)
-        f.write(crc_bytes)
+    # Patch .elf before .bin so .bin mtime >= .elf mtime (avoids unnecessary Make rebuilds)
     with open(args.elf_path, 'r+b') as f:
         f.seek(crc_elf_off)
+        f.write(crc_bytes)
+    with open(args.bin_path, 'r+b') as f:
+        f.seek(crc_off)
         f.write(crc_bytes)
 
     print(f"[CRC] Bin base:      0x{bin_base:08X}")
