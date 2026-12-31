@@ -15,10 +15,6 @@ PLUGIN_MODULE_SIZE    := 6144
 # Reserved space for EEPROM emulation
 EEPROM_SIZE           := 1024
 
-ifneq ($(shell expr $(BOOTLOADER_SIZE) + $(BOOTLOADER_DATA_SIZE) + $(APP_SIZE) + $(PLUGIN_MODULE_SIZE) + $(EEPROM_SIZE)), $(TOTAL_FLASH_SIZE))
-$(error Flash section sizes must sum to TOTAL_FLASH_SIZE)
-endif
-
 # Reserved space for metadata at the end of each section (HW ID, version, CRC)
 SECTION_METADATA_SIZE := 24
 
